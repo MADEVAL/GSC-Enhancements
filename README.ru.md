@@ -54,7 +54,7 @@ python skills/gsc-enhancements/scripts/analyze_export.py verify --before before.
 python skills/gsc-enhancements/scripts/analyze_export.py analyze --input queries.csv --totals countries.csv
 ```
 
-Для `cannibalization` нужен совмещённый файл `query,page`. Интерфейс Performance выгружает только одно измерение за раз, поэтому используй Search Console API, BigQuery bulk export или `seo-google`.
+Для `cannibalization` нужен совмещённый файл `query,page`. Интерфейс Performance выгружает только одно измерение за раз, поэтому используй Search Console API или BigQuery bulk export.
 
 Текстовый вывод - Markdown-таблица. JSON стабилен настолько, чтобы его обрабатывать скриптом.
 
@@ -76,13 +76,6 @@ python tests/run_tests.py
 - Оценка прироста кликов - оценка по явной кривой CTR.
 - Частотность, сложность и интент не выводятся.
 - Скил не обещает позиций и не переписывает текст.
-
-## Соседние скилы
-
-- `seo-google` - сырые данные GSC, GA4, CrUX и PageSpeed.
-- `seo-sitemap` - работа с картой сайта.
-- `seo-technical` - краулинговый технический аудит.
-- `seo-content` - переписывание текста.
 
 ## Лицензия
 

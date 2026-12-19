@@ -47,7 +47,7 @@ Planned for 1.1.0 and later:
 - BigQuery export input, read-only and local.
 - Brand and non-brand split with a configurable brand term list.
 - Portfolio mode across several properties with consistent thresholds.
-- Optional live API adapter that delegates auth to `seo-google`.
+- Optional live API adapter.
 
 ## Non-goals
 
@@ -63,9 +63,9 @@ Planned for 1.1.0 and later:
 | Mode | Source | Status |
 |---|---|---|
 | Offline export | Performance CSV or TSV | 0.1.0 |
-| Offline combined export | `query,page` CSV from API, BigQuery or `seo-google` | 0.1.0, required for `cannibalization` |
+| Offline combined export | `query,page` CSV from API or BigQuery | 0.1.0, required for `cannibalization` |
 | BigQuery export | `searchconsole` dataset | planned 1.1.0 |
-| Live API | Search Console Search Analytics | out of scope, hand off to `seo-google` |
+| Live API | Search Console Search Analytics | out of scope |
 
 Offline is the default and the supported path. The Performance UI exports one dimension at a time, so `analyze` and `verify` work on a plain Queries or Pages export, while `cannibalization` needs a combined file. That limit is stated in the tool output, not hidden.
 
@@ -135,7 +135,7 @@ The skill is acceptable when all of the following hold:
 | GSC data is lossy (cap, anonymization, sampling) | False confidence | Limits are reported in every answer; tests cover the gap field |
 | CTR curve is generic | Upside estimate is wrong in absolute terms | Curve is explicit, override is supported, estimate is always labelled |
 | SEO niche is saturated | Low adoption | Position as a decision tool and a lead magnet, not as another data wrapper |
-| Overlap with `seo-google` | Confusing handoff | API access is explicitly out of scope, handoff is documented in `SKILL.md` |
+| User expects live API access | Wrong expectations | API access is explicitly out of scope, stated in `SKILL.md` |
 | Client exports contain private queries | Data leak | Local-only processing, no network, exports ignored by git |
 
 ## Publication

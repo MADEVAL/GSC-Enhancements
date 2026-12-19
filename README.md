@@ -54,7 +54,7 @@ Coverage is detected automatically from a sibling country, device or chart expor
 python skills/gsc-enhancements/scripts/analyze_export.py analyze --input queries.csv --totals countries.csv
 ```
 
-`cannibalization` needs a combined `query,page` file. The Performance UI exports one dimension at a time, so use the Search Console API, the BigQuery bulk export, or `seo-google`.
+`cannibalization` needs a combined `query,page` file. The Performance UI exports one dimension at a time, so use the Search Console API or the BigQuery bulk export.
 
 Text output is a Markdown table. JSON output is stable enough to script against.
 
@@ -76,13 +76,6 @@ The suite includes a deliberately broken fixture, so a passing run proves the va
 - Expected click upside is an estimate under an explicit CTR curve.
 - No search volume, difficulty or intent is inferred.
 - The skill does not promise rankings and does not rewrite copy.
-
-## Related skills
-
-- `seo-google` for raw GSC, GA4, CrUX and PageSpeed data.
-- `seo-sitemap` for sitemap work.
-- `seo-technical` for crawl-level audits.
-- `seo-content` for rewriting.
 
 ## License
 

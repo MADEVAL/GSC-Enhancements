@@ -10,7 +10,7 @@ The skill works on files that Search Console can already produce. No API is requ
 4. Choose the tab: Queries, Pages, or Queries with Pages (the last one requires the API or the UI filter workaround).
 5. Click Export, then CSV.
 
-For a query and page file, the Performance UI is not enough: it exports one dimension at a time. A combined `query,page` export comes from the Search Console API (`dimensions: [query, page]`), from the BigQuery bulk export, or from `seo-google`. Exporting pages one query at a time works for a handful of queries but does not scale and does not produce a single combined file.
+For a query and page file, the Performance UI is not enough: it exports one dimension at a time. A combined `query,page` export comes from the Search Console API (`dimensions: [query, page]`) or from the BigQuery bulk export. Exporting pages one query at a time works for a handful of queries but does not scale and does not produce a single combined file.
 
 `cannibalization` therefore requires a combined file. Without it, the analyzer stops with an explicit message instead of returning an empty result.
 

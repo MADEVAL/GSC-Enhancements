@@ -1,6 +1,6 @@
 ---
 name: gsc-enhancements
-description: Turn Google Search Console data into a prioritized fix queue with expected click upside and a verification protocol, instead of another report. Works offline on Performance exports (CSV or tab-separated) and needs no API key; the live API is an optional upgrade. Use for GSC exports, striking-distance queries, low-CTR pages, query-page cannibalization, content decay, and checking whether a change worked. Do NOT use for pulling raw Search Console, GA4, CrUX or PageSpeed data (hand off to seo-google), generating sitemaps (seo-sitemap), crawl-level technical audits (seo-technical), or rewriting copy (seo-content).
+description: Turn Google Search Console data into a prioritized fix queue with expected click upside and a verification protocol, instead of another report. Works offline on Performance exports (CSV or tab-separated) and needs no API key. Use for GSC exports, striking-distance queries, low-CTR pages, query-page cannibalization, content decay, and checking whether a change worked. Do NOT use for pulling raw Search Console, GA4, CrUX or PageSpeed data, generating sitemaps, crawl-level technical audits, or rewriting copy.
 license: MIT
 compatibility: any-llm
 metadata:
@@ -17,7 +17,7 @@ Search Console answers "what happened". This skill answers "what do I change fir
 
 It takes a Performance export that the user already has and returns a small, ranked queue of actions. Every row carries the evidence behind it: query, page, impressions, position, period, and source file. Anything that cannot be proven from the file is reported as unknown, never guessed.
 
-The skill is deliberately offline first. No service account, no OAuth screen, no API key. The live Search Console API is an optional upgrade, and when the user has it, the handoff is `seo-google`.
+The skill is deliberately offline first. No service account, no OAuth screen, no API key. A file pulled from the Search Console API works the same way as one exported from the interface.
 
 ## Prerequisites
 
@@ -29,14 +29,14 @@ If the user has no export, explain how to make one (one click in the Performance
 
 ## When Not to Use
 
-| Situation | Hand off to | Why |
+| Situation | What to do | Why |
 |---|---|---|
-| The user wants raw GSC, GA4, CrUX, PageSpeed or Indexing API data | `seo-google` | That skill owns authentication and API calls |
-| The user needs an XML sitemap generated or validated | `seo-sitemap` | Different data source |
-| The user needs a crawl-level technical audit | `seo-technical` | Requires fetching pages, not GSC rows |
-| The user needs copy rewritten | `seo-content` | This skill recommends, it does not write |
+| The user wants raw GSC, GA4, CrUX, PageSpeed or Indexing API data | Say it is out of scope; accept an exported file instead | The skill makes no API calls and takes no credentials |
+| The user needs an XML sitemap generated or validated | Say it is out of scope | Different data source |
+| The user needs a crawl-level technical audit | Say it is out of scope | Requires fetching pages, not GSC rows |
+| The user needs copy rewritten | Name the page and the change, do not write the copy | This skill recommends, it does not write |
 | The user has no GSC data and no access | Explain the export step | Without evidence the answer would be invented |
-| The question is about AI Overviews or LLM citations | `seo-geo` | Different surface |
+| The question is about AI Overviews or LLM citations | Say it is out of scope | Different surface |
 
 ## Modes
 
@@ -89,7 +89,7 @@ Every answer uses the same five blocks, in this order:
 1. **Verdict** - one sentence: what the data supports and what it does not.
 2. **Evidence base** - property, period, file, row count, impression floor or upside rule, sample coverage, known limits.
 3. **Queue** - a table with priority, action, query, page, impressions, position, estimated gain, effort, and evidence. Five to ten rows. If the queue is empty, say why.
-4. **Handoff** - which skill or human action comes next, if any.
+4. **Next step** - which human action comes next, if any.
 5. **What would change the answer** - the missing data or period that could flip the verdict.
 
 Estimates are marked as estimates. Unknown values are written as `unknown`, never as `0`.
@@ -138,4 +138,4 @@ Queue (first three rows):
 
 Evidence: `queries.csv`, 2026-10-27 to 2026-11-23, floor 38 impressions. Anonymized gap 6.2 percent of total clicks.
 
-Handoff: the snippet rewrite goes to `seo-content`; the consolidation plan goes to `seo-technical` for redirect checks.
+Next step: rewrite the snippet on `/blog/seo-audit` first; check existing redirects before consolidating `/blog/gsc-limits`.

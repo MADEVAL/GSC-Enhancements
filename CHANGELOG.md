@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The skill is self-contained: references to other skills are removed from `SKILL.md`, references, analyzer messages, README, spec and evals. Scope boundaries stay.
+- Output contract: the `Handoff` block is now `Next step`.
+
 ## [0.1.0] - 2026-11-24
 
 ### Added
@@ -30,4 +35,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Decay detection across two periods is described in `docs/SPEC.md` but not implemented yet.
 - BigQuery export input is not parsed yet; only CSV and tab-separated files.
-- Live Search Console API is not part of this skill; `seo-google` owns that handoff.
+- Live Search Console API is not part of this skill.

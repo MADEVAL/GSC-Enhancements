@@ -771,8 +771,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise ExportError(
                     "cannibalization needs a query+page export: the Performance UI "
                     "exports one dimension at a time. Combine query and page with the "
-                    "Search Console API (dimensions query,page), BigQuery bulk export, "
-                    "or let seo-google pull it."
+                    "Search Console API (dimensions query,page) or BigQuery bulk export."
                 )
             result = cannibalization(records, args, load_curve(args.curve))
             result["input"] = str(args.input)

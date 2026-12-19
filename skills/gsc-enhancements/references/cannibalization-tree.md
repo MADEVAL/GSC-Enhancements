@@ -31,7 +31,7 @@ After the change, compare the same query and page pair. The expected result is a
 ## Guardrails
 
 - Do not recommend `noindex` for a page that carries other queries. Check the page's full query set first.
-- Do not merge pages across languages or regions. That is an hreflang decision, handled by `seo-hreflang`.
+- Do not merge pages across languages or regions. That is an hreflang decision, outside this skill.
 - Do not treat a query that appears with a page in a different country as cannibalization. Filter by country first.
 - Do not act when total query impressions are below the impression floor. The signal is too weak.
 
